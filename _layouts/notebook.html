@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.data.personal.name }}</title>
+  <meta name="description" content="{{ site.data.personal.name }}, PhD student at ETH Zurich. Systems, networking, and security.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%98%90</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Caveat:wght@500&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/notebook/notebook.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+{% assign me = site.data.personal %}
+<div class="page"><div class="col">
+
+  <div class="side top">
+    <img class="portrait" src="{{ me.picture | relative_url }}" alt="Portrait of {{ me.name }}">
+    <span class="hand swap" tabindex="0"><span class="a">{{ me.motto }}</span><span class="b" aria-hidden="true">{{ me.motto_hover }}</span></span>
+  </div>
+
+  <h1>{{ me.name }}</h1>
+  <div class="lede">{{ me.intro | markdownify }}</div>
+
+  <h2>Writing <span class="hand aside">starting over, Dec 2026</span></h2>
+  {% if site.posts.size > 0 %}
+    <ul class="plain">
+      {% for post in site.posts limit: 5 %}
+        <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <span class="dim">{{ post.date | date: "%b %Y" }}</span></li>
+      {% endfor %}
+    </ul>
+    {% if site.posts.size > 5 %}<p class="dim"><a href="{{ '/blog/' | relative_url }}">All writing</a></p>{% endif %}
+  {% else %}
+    <p class="dim">Nothing here yet.</p>
+  {% endif %}
+
+  <h2>Papers</h2>
+  {% assign groups = "apple|Apple Silicon,dns|Internet naming" | split: "," %}
+  {% for g in groups %}
+    {% assign parts = g | split: "|" %}
+    {% assign pubs = site.data.publications | where: "group", parts[0] %}
+    <div class="grp">{{ parts[1] }}</div>
+    {% for p in pubs %}
+      <div class="pub">
+        <div class="t">{% if p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</div>
+        <div class="au">{{ p.authors | replace: "Zechao Cai", "<b>Zechao Cai</b>" }}. <i>{{ p.venue }}</i>, {{ p.year }}.</div>
+      </div>
+    {% endfor %}
+  {% endfor %}
+
+  <h2>Talks</h2>
+  <ul class="plain">
+    {% for t in site.data.presentations %}
+      <li>{{ t.title }}. <span class="dim">{{ t.where }}, {{ t.date }}.</span></li>
+    {% endfor %}
+  </ul>
+
+  <h2>Service</h2>
+  <ul class="plain">
+    {% for s in site.data.services %}<li>{{ s.role }}, {{ s.what }}.</li>{% endfor %}
+  </ul>
+
+  <h2>Write to me</h2>
+  <p>{{ me.email | replace: "@", " [at] " }} · {% for l in me.profiles %}<a href="{{ l.url }}">{{ l.network | replace: "Github", "GitHub" }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+
+</div></div>
+
+{% if site.goatcounter_domain %}
+<script data-goatcounter="https://{{ site.goatcounter_domain }}/count" async src="https://gc.zgo.at/count.js"></script>
+{% endif %}
+<div style="display:none"><a href="https://mapmyvisitors.com/web/1c5h3" title="Visit tracker"><img src="https://mapmyvisitors.com/map.png?d=yvAYQmPxjyKG0Lo3QjYozeBjWFSRgmytEmE0WfofeE4&cl=ffffff" alt=""></a></div>
+</body>
+</html>

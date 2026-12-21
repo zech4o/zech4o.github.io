@@ -1,6 +1,6 @@
 name: Zechao Cai
 
-label: Systems Researcher
+label: PhD student, ETH Zurich
 
 picture: /img/profile.jpg
 
@@ -28,7 +28,11 @@ profiles:
     username: Zechao Cai
     url: https://www.linkedin.com/in/zechao-cai-647a75251
 
-intro:
-  title:
-  body: >
-   Zechao Cai is a PhD student at the Department of Computer Science, ETH Zurich, supervised by Prof. [Adrian Perrig](https://netsec.ethz.ch/people/aperrig/). His current primary research interests are systems & networking for AI.
+motto: "it’s all about having fun"
+motto_hover: "it’s all about having fking fun"
+
+intro: >
+  I’m a PhD student in Computer Science at ETH Zurich, advised by
+  [Adrian Perrig](https://netsec.ethz.ch/people/aperrig/).
+  I do systems, networking, and security.
+

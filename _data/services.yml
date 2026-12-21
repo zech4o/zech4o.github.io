@@ -1,12 +1,8 @@
--
-  name: Reviewer
-  description: TDSC 2026
--
-  name: External Reviewer
-  description: NSDI 2026
--
-  name: External Reviewer
-  description: APNet 2026
--
-  name: Artifact Evaluation Committee
-  description: OSDI 2026
+- role: Reviewer
+  what: IEEE TDSC 2026
+- role: External reviewer
+  what: NSDI 2026
+- role: External reviewer
+  what: APNet 2026
+- role: Artifact evaluation committee
+  what: OSDI 2026
