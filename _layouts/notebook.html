@@ -8,6 +8,19 @@
   <link rel="icon" type="image/png" sizes="32x32" href="{{ '/img/favicon-32.png' | relative_url }}">
   <link rel="icon" type="image/png" sizes="192x192" href="{{ '/img/favicon-192.png' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/img/apple-touch-icon.png' | relative_url }}">
+  <script>
+    /* Dark opening, set before the first paint. Starts light when the page opens further down. */
+    (function (root) {
+      var light = location.hash.length > 1;
+      try {
+        var nav = performance.getEntriesByType('navigation')[0];
+        if (nav && nav.name.indexOf(':~:') > 0) light = true; /* link to a highlighted text */
+        if (nav && nav.type !== 'navigate') light = sessionStorage.getItem('opening') === 'light';
+      } catch (e) {}
+      root.classList.add('js');
+      if (!light) root.classList.add('dark');
+    })(document.documentElement);
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Caveat:wght@500&display=swap">
@@ -17,15 +30,18 @@
 {% assign me = site.data.personal %}
 <div class="page"><div class="col">
 
+  <div class="open">
   <div class="side top">
     <img class="portrait" src="{{ me.picture | relative_url }}" alt="Portrait of {{ me.name }}">
     <span class="hand swap" tabindex="0"><span class="a">{{ me.motto }}</span><span class="b" aria-hidden="true">{{ me.motto_hover }}</span></span>
   </div>
 
   <h1>{{ me.name }}</h1>
+  <p class="say">{{ me.tagline }}</p>
   <div class="lede">{{ me.intro | markdownify }}</div>
+  </div>
 
-  <h2>Writing <span class="hand aside">starting over, Dec 2026</span></h2>
+  <h2 id="writing">Writing <span class="hand aside">starting over, Dec 2026</span></h2>
   {% if site.posts.size > 0 %}
     <ul class="plain">
       {% for post in site.posts limit: 5 %}
@@ -37,7 +53,7 @@
     <p class="dim">Nothing here yet.</p>
   {% endif %}
 
-  <h2>Papers</h2>
+  <h2 id="papers">Papers</h2>
   {% assign groups = "apple|Apple Silicon,dns|Internet naming" | split: "," %}
   {% for g in groups %}
     {% assign parts = g | split: "|" %}
@@ -51,22 +67,43 @@
     {% endfor %}
   {% endfor %}
 
-  <h2>Talks</h2>
+  <h2 id="talks">Talks</h2>
   <ul class="plain">
     {% for t in site.data.presentations %}
-      <li>{{ t.title }}. <span class="dim">{{ t.where }}, {{ t.date }}.</span></li>
+      <li>{{ t.title }}. <span class="dim">{{ t.where }}, {{ t.date }}{% if t.invited %}, invited{% endif %}.</span></li>
     {% endfor %}
   </ul>
 
-  <h2>Service</h2>
+  <h2 id="service">Service</h2>
   <ul class="plain">
     {% for s in site.data.services %}<li>{{ s.role }}, {{ s.what }}.</li>{% endfor %}
   </ul>
 
-  <h2>Write to me</h2>
+  <h2 id="contact">Write to me</h2>
   <p>{{ me.email | replace: "@", " [at] " }} · {% for l in me.profiles %}<a href="{{ l.url }}">{{ l.network | replace: "Github", "GitHub" }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
 
 </div></div>
+
+<script>
+  /* Dark until "Writing" reaches the top of the window, light below it. */
+  (function (root) {
+    var first = document.getElementById('writing');
+    function update() {
+      var y = window.scrollY, end = root.scrollHeight - window.innerHeight;
+      root.classList.toggle('dark', y < Math.min(first.getBoundingClientRect().top + y - 80, end - 1));
+    }
+    if (location.hash.length > 1 && !document.getElementById(location.hash.slice(1))) root.classList.add('dark');
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    /* The fade starts working once the page has loaded or the reader scrolls, so loading never fades. */
+    ['load', 'wheel', 'touchstart', 'keydown'].forEach(function (type) {
+      addEventListener(type, function () { root.classList.add('fade'); }, { passive: true, once: true });
+    });
+    addEventListener('pagehide', function () {
+      try { sessionStorage.setItem('opening', root.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    });
+  })(document.documentElement);
+</script>
 
 {% if site.goatcounter_domain %}
 <script data-goatcounter="https://{{ site.goatcounter_domain }}/count" async src="https://gc.zgo.at/count.js"></script>
