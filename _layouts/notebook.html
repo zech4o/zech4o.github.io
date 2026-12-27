@@ -17,7 +17,6 @@
         if (nav && nav.name.indexOf(':~:') > 0) light = true; /* link to a highlighted text */
         if (nav && nav.type !== 'navigate') light = sessionStorage.getItem('opening') === 'light';
       } catch (e) {}
-      root.classList.add('js');
       if (!light) root.classList.add('dark');
     })(document.documentElement);
   </script>
@@ -28,9 +27,8 @@
 </head>
 <body>
 {% assign me = site.data.personal %}
-<div class="page"><div class="col">
+<div class="page home"><div class="col">
 
-  <div class="open">
   <div class="side top">
     <img class="portrait" src="{{ me.picture | relative_url }}" alt="Portrait of {{ me.name }}">
     <span class="hand swap" tabindex="0"><span class="a">{{ me.motto }}</span><span class="b" aria-hidden="true">{{ me.motto_hover }}</span></span>
@@ -39,7 +37,6 @@
   <h1>{{ me.name }}</h1>
   <p class="say">{{ me.tagline }}</p>
   <div class="lede">{{ me.intro | markdownify }}</div>
-  </div>
 
   <h2 id="writing">Writing <span class="hand aside">starting over, Dec 2026</span></h2>
   {% if site.posts.size > 0 %}
@@ -85,14 +82,15 @@
 </div></div>
 
 <script>
-  /* Dark until "Writing" reaches the top of the window, light below it. */
+  /* Light after a short scroll, dark again only near the very top, so a small touch cannot flip it back and forth. */
   (function (root) {
-    var first = document.getElementById('writing');
     function update() {
-      var y = window.scrollY, end = root.scrollHeight - window.innerHeight;
-      root.classList.toggle('dark', y < Math.min(first.getBoundingClientRect().top + y - 80, end - 1));
+      var end = root.scrollHeight - innerHeight;
+      if (scrollY >= Math.min(80, end - 1)) root.classList.remove('dark');
+      else if (scrollY <= 24) root.classList.add('dark');
     }
     if (location.hash.length > 1 && !document.getElementById(location.hash.slice(1))) root.classList.add('dark');
+    if (root.scrollHeight <= innerHeight) root.classList.remove('dark'); /* nothing to scroll */
     addEventListener('scroll', update, { passive: true });
     addEventListener('resize', update);
     /* The fade starts working once the page has loaded or the reader scrolls, so loading never fades. */
