@@ -28,10 +28,8 @@ profiles:
     username: Zechao Cai
     url: https://www.linkedin.com/in/zechao-cai-647a75251
 
-tagline: Create stuff for people.
-
-motto: "it’s all about having fun"
-motto_hover: "it’s all about having fking fun"
+quote: make something wonderful and put it out there
+quote_by: Steve Jobs
 
 intro: >
   I’m a PhD student in Computer Science at ETH Zurich, advised by

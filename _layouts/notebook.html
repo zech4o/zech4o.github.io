@@ -31,11 +31,10 @@
 
   <div class="side top">
     <img class="portrait" src="{{ me.picture | relative_url }}" alt="Portrait of {{ me.name }}">
-    <span class="hand swap" tabindex="0"><span class="a">{{ me.motto }}</span><span class="b" aria-hidden="true">{{ me.motto_hover }}</span></span>
+    <blockquote class="hand quote">“{{ me.quote }}”<cite>— {{ me.quote_by }}</cite></blockquote>
   </div>
 
   <h1>{{ me.name }}</h1>
-  <p class="say">{{ me.tagline }}</p>
   <div class="lede">{{ me.intro | markdownify }}</div>
 
   <h2 id="writing">Writing <span class="hand aside">starting over, Dec 2026</span></h2>
